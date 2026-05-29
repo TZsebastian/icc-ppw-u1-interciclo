@@ -1,0 +1,23 @@
+<app-hero></app-hero>
+
+<div class="container mx-auto p-6">
+  @if (countriesResource.isLoading()) {
+    <div class="flex justify-center items-center h-48">
+      <span class="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+  }
+
+  @if (countriesResource.error()) {
+    <div class="alert alert-error max-w-lg mx-auto">
+      <span>Ocurrió un error al cargar los datos desde el servidor.</span>
+    </div>
+  }
+
+  @if (countriesResource.hasValue()) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      @for (item of countriesResource.value(); track item.name.common) {
+        <app-pais-card [paisInfo]="item"></app-pais-card>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,41 @@
+<div class="container mx-auto p-6 max-w-2xl">
+  <div class="mb-4">
+    <a routerLink="/" class="btn btn-ghost btn-sm">← Regresar</a>
+  </div>
+
+  @if (countryResource.isLoading()) {
+    <div class="flex justify-center items-center h-48">
+      <span class="loading loading-spinner loading-lg text-secondary"></span>
+    </div>
+  }
+
+  @if (countryResource.error()) {
+    <div class="alert alert-error"><span>Error al localizar el país solicitado.</span></div>
+  }
+
+  @if (countryResource.hasValue()) {
+    @let item = countryResource.value()!;
+    <article class="card md:card-side bg-base-100 shadow-2xl border border-base-200 overflow-hidden">
+      <figure class="md:w-1/2 aspect-video md:aspect-auto">
+        <img [src]="item.flags.png" [alt]="item.name.common" class="w-full h-full object-cover" />
+      </figure>
+      <div class="card-body md:w-1/2 p-6 justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase text-primary">Estadísticas Oficiales</span>
+          <h1 class="text-2xl font-black text-base-content mt-1">{{ item.name.official }}</h1>
+          <div class="divider my-2"></div>
+          <div class="space-y-2 text-sm">
+            <p><strong>Nombre Común:</strong> {{ item.name.common }}</p>
+            <p><strong>Capital:</strong> {{ item.capital?.[0] || 'No definida' }}</p>
+            <p><strong>Población Total:</strong> {{ item.population.toLocaleString() }} habitantes</p>
+          </div>
+        </div>
+        <div class="mt-6">
+          <a [href]="item.maps.googleMaps" target="_blank" class="btn btn-secondary btn-sm btn-block">
+            Ver Ubicación en Google Maps
+          </a>
+        </div>
+      </div>
+    </article>
+  }
+</div>

@@ -1,0 +1,19 @@
+@let country = paisInfo();
+<article class="card bg-base-100 shadow-xl border border-base-200 overflow-hidden flex flex-col justify-between hover:scale-[1.02] transition-transform duration-200">
+  <figure class="relative aspect-video bg-base-200">
+    <img [src]="country.flags.png" [alt]="country.name.common" class="w-full h-full object-cover" />
+  </figure>
+  <div class="card-body p-5 flex flex-col justify-between flex-grow">
+    <div>
+      <h2 class="card-title text-lg font-bold text-base-content">{{ country.name.common }}</h2>
+      <p class="text-xs text-base-content/60 mt-1">Capital: 
+        <span class="font-semibold text-base-content/80">{{ country.capital?.[0] || 'N/A' }}</span>
+      </p>
+    </div>
+    <div class="card-actions justify-end mt-4">
+      <a [routerLink]="['/pais', country.name.common]" class="btn btn-primary btn-sm btn-block">
+        Ver Detalles
+      </a>
+    </div>
+  </div>
+</article>
