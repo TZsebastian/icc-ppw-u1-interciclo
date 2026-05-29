@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. Importar Tailwind CSS moderno */
+@import "tailwindcss";
+
+/* 2. Decirle a Tailwind dónde buscar tus clases (Reemplaza a tailwind.config.js) */
+@source "./src/**/*.{html,ts}";
+
+/* 3. Importar DaisyUI como plugin directamente en el CSS */
+@plugin "daisyui";
+
+/* Opcional: Si quieres forzar un tema de DaisyUI (por ejemplo, el light) */
+@theme {
+  --theme-default: "light";
+}
